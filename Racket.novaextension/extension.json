@@ -1,0 +1,40 @@
+{
+    "identifier": "com.yourname.racket",
+    "name": "Racket",
+    "version": "1.0",
+    "description": "A Nova extension for the Racket programming language.",
+    "author": "Your Name",
+    "main": "Scripts/main.js",
+    "activationEvents": [
+        "onLanguage:racket"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "racket",
+                "name": "Racket",
+                "extensions": [
+                    "rkt"
+                ],
+                "syntax": "racket"
+            }
+        ],
+        "syntaxes": [
+            {
+                "language": "racket",
+                "scopeName": "source.racket",
+                "path": "Syntaxes/racket.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "racket.runFile",
+                "title": "Run Racket File"
+            },
+            {
+                "command": "racket.runSelection",
+                "title": "Run Racket Selection"
+            }
+        ]
+    }
+}
