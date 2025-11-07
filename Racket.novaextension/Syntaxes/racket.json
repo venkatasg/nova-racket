@@ -1,0 +1,172 @@
+{
+  "name": "Racket",
+  "scopeName": "source.racket",
+  "filetypes": [
+    "rkt"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#not-atom"
+    },
+    {
+      "include": "#atom"
+    },
+    {
+      "include": "#quote"
+    },
+    {
+      "name": "keyword.other.racket",
+      "match": "^#lang"
+    }
+  ],
+  "repository": {
+    "atom": {
+      "patterns": [
+        {
+          "include": "#bool"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#character"
+        },
+        {
+          "include": "#symbol"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    },
+    "not-atom": {
+      "patterns": [
+        {
+          "include": "#vector"
+        },
+        {
+          "include": "#hash"
+        },
+        {
+          "include": "#prefab-struct"
+        },
+        {
+          "include": "#list"
+        },
+        {
+          "name": "keyword.control.racket",
+          "match": "(?x) (?<=^|[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",'`;\\\\\\\\s])\\\\\\\\n  (?: \\\\\\\\#[cC][iI] | \\\\\\\\#\\\\\\\\n[cC][sS])\\\\\\\\n(?=\\\\\\\\s)\\\\\\\\n"
+        },
+        {
+          "name": "support.function.racket",
+          "match": "(?x) (?<=^|[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",'`;\\\\\\\\s])\\\\\\\\n  (?: \\\\\\\\#&)\\\\\\\\n"
+        }
+      ]
+    },
+    "quote": {
+      "patterns": [
+        {
+          "name": "support.function.racket",
+          "match": "(?x) (?<=^|[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",'`;\\\\\\\\s])\\\\\\\\n(?: ,@ | ' | ` | , | \\\\\\\\n#' | \\\\\\\\#` | \\\\\\\\#, | \\\\\\\\#~ | \\\\\\\\#,@)+\\\\\\\\n(?=[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",'`;\\\\\\\\s] | \\\\\\\\#[^%] | [^()\\\\\\\\n[\\\\]{}\\\\\\\",'`;\\\\\\\\s] )\\\\\\\\n"
+        }
+      ]
+    },
+    "symbol": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.racket",
+          "begin": "(?x) (?<=^|[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",;\\\\\\\\s]) (?: ` | ' )+(\\\\\\\\|)\\\\\\\\n",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.verbatim.begin.racket"
+            }
+          },
+          "end": "\\\\\\\\|",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.verbatim.end.racket"
+            }
+          }
+        },
+        {
+          "name": "string.quoted.single.racket",
+          "begin": "(?x) (?<=^|[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",;\\\\\\\\s]) (?: ` | ' )+\\\\\\\\n(?: \\\\\\\\#% | \\\\\\\\\\\\\\\\n\\\\\\\\s | [^\\\\\\\\#()\\\\\\\\[\\\\\\\\]{}\\\\\\\",'`;\\\\\\\\s])\\\\\\\\n",
+          "end": "(?=[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",'`;\\\\\\\\s])",
+          "patterns": [
+            {
+              "match": "\\\\\\\\\\\\\\\\s "
+            },
+            {
+              "begin": "\\\\\\\\|",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.verbatim.begin.racket"
+                }
+              },
+              "end": "\\\\\\\\|",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.verbatim.end.racket"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "format": {
+      "patterns": [
+        {
+          "begin": "(?x) (?<=[(\\\\\\\\[{]) \\\\\\\\s*\\\\\\\\n(e?printf | format) \\\\\\\\s*\\\\\\\\n(\\\\\\\")\\\\\\\\n",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.racket"
+            },
+            "2": {
+              "name": "string.quoted.double.racket"
+            }
+          },
+          "end": "\\\\\\"",
+          "endCaptures": {
+            "0": {
+              "name": "string.quoted.double.racket"
+            }
+          },
+          "contentName": "string.quoted.double.racket",
+          "patterns": [
+            {
+              "include": "#format-string"
+            },
+            {
+              "include": "#escape-char"
+            }
+          ]
+        }
+      ]
+    },
+    "builtin-functions": {
+      "patterns": [
+        {
+          "include": "#format"
+        },
+        {
+          "include": "#define"
+        },
+        {
+          "include": "#lambda"
+        },
+        {
+          "include": "#struct"
+        },
+        {
+          "match": "(?x) (?<=$|[()\\\\\\\\[\\\\\\\\]{}\\\\\\\",'`;\\\\\\\\s]) ( \\\\\\\\.\\\\\\\\.\\\\\\\\. | _ | syntax-i\\\\\\\\nd-rules | syntax-rules | \\\\\\\\#%app | \\\\\\\\#%datum | \\\\\\\\#%declare | \\\\\\\\#%expression | \\\\\\\\n#%module-begin | \\\\\\\\#%plain-app | \\\\\\\\#%plain-lambda | \\\\\\\\#%plain-module-begin | \\\\\\\\#\\\\\\\\n%printing-module-begin | \\\\\\\\#%provide | \\\\\\\\#%require | \\\\\\\\#%stratified-body | \\\\\\\\#%t\\\\\\\\nop | \\\\\\\\#%top-interaction | \\\\\\\\#%variable-reference | \\\\\\\\.\\\\\\\\.\\\\\\\\. | :do-in | => | _\\\\\\\\n| all-defined-out | all-from-out | and | apply | arity-at-least | begin | begin-\\\\\\\\nfor-syntax | begin0 | call-with-input-file | call-with-input-file\\\\\\\\* | call-with\\\\\\\\n-output-file | call-with-output-file\\\\\\\\* | case | case-lambda | combine-in | comb\\\\\\\\nine-out | cond | date | date\\\\\\\\* | define | define-for-syntax | define-logger | d\\\\\\\\nefine-namespace-anchor | define-sequence-syntax | define-struct | define-struct\\\\\\\\n\\\\\\\\/derived | define-syntax | define-syntax-rule | define-syntaxes | define-values\\\\\\\\n | define-values-for-syntax | do | else | except-in | except-out | exn | exn:bre\\\\\\\\nak | exn:break:hang-up | exn:break:terminate | exn:fail | exn:fail:contract | ex\\\\\\\\nn:fail:contract:arity | exn:fail:contract:continuation | exn:fail:contract:divid\\\\\\\\ne-by-zero | exn:fail:contract:non-fixnum-result | exn:fail:contract:variable | e\\\\\\\\nxn:fail:filesystem | exn:fail:filesystem:errno | exn:fail:filesystem:exists | ex\\\\\\\\nn:fail:filesystem:missing-module | exn:fail:filesystem:version | exn:fail:networ\\\\\\\\nk | exn:fail:network:errno | exn:fail:out-of-memory | exn:fail:read | exn:fail:r\\\\\\\\nead:eof | exn:fail:read:non-char | exn:fail:syntax | exn:fail:syntax:missing-mod\\\\\\\\nule | exn:fail:syntax:unbound | exn:fail:unsupported | exn:fail:user | file | fo\\\\\\\\nr | for\\\\\\\\* | for\\\\\\\\*\\\\\\\\/and | for\\\\\\\\*\\\\\\\\/first | for\\\\\\\\*\\\\\\\\/fold | for\\\\\\\\*\\\\\\\\/fold\\\\\\\\/der\\\\\\\\nived | for\\\\\\\\*\\\\\\\\/hash | for\\\\\\\\*\\\\\\\\/hasheq | for\\\\\\\\*\\\\\\\\/hasheqv | for\\\\\\\\*\\\\\\\\/last | for\\\\\\\\n\\\\\\\\*\\\\\\\\/list | for\\\\\\\\*\\\\\\\\/lists | for\\\\\\\\*\\\\\\\\/or | for\\\\\\\\*\\\\\\\\/product | for\\\\\\\\*\\\\\\\\/sum | for\\\\\\\\n\\\\\\\\*\\\\\\\\/vector | for-label | for-meta | for-syntax | for-template | for\\\\\\\\/and | fo\\\\\\\\nr\\\\\\\\/first | for\\\\\\\\/fold | for\\\\\\\\/fold\\\\\\\\/derived | for\\\\\\\\/hash | for\\\\\\\\/hasheq | for\\\\\\\\n\\\\\\\\/hasheqv | for\\\\\\\\/last | for\\\\\\\\/list | for\\\\\\\\/lists | for\\\\\\\\/or | for\\\\\\\\/product | f\\\\\\\\nor\\\\\\\\/sum | for\\\\\\\\/vector | gen:custom-write | gen:equal\\\\\\\\+hash | if | in-bytes |\\\\\\\\nin-bytes-lines | in-directory | in-hash | in-hash-keys | in-hash-pairs | in-hash\\\\\\\\n-values | in-immutable-hash | in-immutable-hash-keys | in-immutable-hash-pairs |\\\\\\\\n in-immutable-hash-values | in-indexed | in-input-port-bytes | in-input-port-cha\\\\\\\\nrs | in-lines | in-list | in-mlist | in-mutable-hash | in-mutable-hash-keys | in\\\\\\\\n-mutable-hash-pairs | in-mutable-hash-values | in-naturals | in-port | in-produc\\\\\\\\ner | in-range | in-string | in-value | in-vector | in-weak-hash | in-weak-hash-k\\\\\\\\neys | in-weak-hash-pairs | in-weak-hash-values | lambda | let | let\\\\\\\\* | let\\\\\\\\*-\\\\\\\\nvalues | let-syntax | let-syntaxes | let-values | let\\\\\\\\/cc | let\\\\\\\\/ec | letrec |\\\\\\\\n letrec-syntax | letrec-syntaxes | letrec-syntaxes\\\\\\\\+values | letrec-values | li\\\\\\\\nb | local-require | log-debug | log-error | log-fatal | log-info | log-warning |\\\\\\\\n module | module\\\\\\\\* | module\\\\\\\\+ | only-in | only-meta-in | open-input-file | ope\\\\\\\\nn-input-output-file | open-output-file | or | parameterize | parameterize\\\\\\\\* | p\\\\\\\\narameterize-break | planet | prefix-in | prefix-out | protect-out | provide | qu\\\\\\\\nasiquote | quasisyntax | quasisyntax\\\\\\\\/loc | quote | quote-syntax | quote-syntax\\\\\\\\n\\\\\\\\/prune | regexp-match\\\\\\\\* | regexp-match-peek-positions\\\\\\\\* | regexp-match-posit\\\\\\\\nions\\\\\\\\* | relative-in | rename-in | rename-out | require | set! | set!-values |\\\\\\\\n sort | srcloc | struct | struct-copy | struct-field-index | struct-out | submod\\\\\\\\n| syntax | syntax-case | syntax-case\\\\\\\\* | syntax-id-rules | syntax-rules | synta\\\\\\\\nx\\\\\\\\/loc | time | unless | unquote | unquote-splicing | unsyntax | unsyntax-splic\\\\\\\\ning | when | with-continuation-mark | with-handlers | with-handlers\\\\\\\\* | with-in\\\\\\\\nput-from-file | with-output-to-file | with-syntax | λ | \\\\\\\\#%app | \\\\\\\\#%datum | \\\\\\\\n#%declare | \\\\\\\\#%expression | \\\\\\\\#%module-begin | \\\\\\\\#%plain-app | \\\\\\\\#%plain-lambda\\\\\\\\n | \\\\\\\\#%plain-module-begin | \\\\\\\\#%printing-module-begin | \\\\\\\\#%provide | \\\\\\\\#%requir\\\\\\\\ne | \\\\\\\\#%stratified-body | \\\\\\\\#%top | \\\\\\\\#%top-interaction | \\\\\\\\#%variable-reference\\\\\\\\n | -> | ->\\\\\\\\* | ->\\\\\\\\*m | ->d | ->dm | ->i | ->m | \\\\\\\\.\\\\\\\\.\\\\\\\\. | :do-in | <=\\\\\\\\/c |\\\\\\\\n=\\\\\\\\/c | == | => | >=\\\\\\\\/c | _ | absent | abstract | add-between | all-defined-out\\\\\\\\n | all-from-out | and | and\\\\\\\\/c | any | any\\\\\\\\/c | apply | arity-at-least | arrow\\\\\\\\n-contract-info | augment | augment\\\\\\\\* | augment-final | augment-final\\\\\\\\* | augri\\\\\\\\nde | augride\\\\\\\\* | bad-number-of-results | begin | begin-for-syntax | begin0 | be\\\\\\\\ntween\\\\\\\\/c | blame-add-context | box-immutable\\\\\\\\/c | box\\\\\\\\/c | call-with-atomic-o\\\\\\\\nutput-file | call-with-file-lock\\\\\\\\/timeout | call-with-input-file | call-with-in\\\\\\\\nput-file\\\\\\\\* | call-with-output-file | call-with-output-file\\\\\\\\* | case | case-> |\\\\\\\\n case->m | case-lambda | channel\\\\\\\\/c | char-in\\\\\\\\/c | check-duplicates | class |\\\\\\\\nclass\\\\\\\\* | class-field-accessor | class-field-mutator | class\\\\\\\\/c | class\\\\\\\\/deri\\\\\\\\nved | combine-in | combine-out | command-line | compound-unit | compound-unit\\\\\\\\/\\\\\\\\ninfer | cond | cons\\\\\\\\/c | cons\\\\\\\\/dc | continuation-mark-key\\\\\\\\/c | contract | con\\\\\\\\ntract-exercise | contract-out | contract-struct | contracted | copy-directory\\\\\\\\/\\\\\\\\nfiles | current-contract-region | date | date\\\\\\\\* | define | define-compound-unit\\\\\\\\n | define-compound-unit\\\\\\\\/infer | define-contract-struct | define-custom-hash-ty\\\\\\\\npes | define-custom-set-types | define-for-syntax | define-local-member-name | d\\\\\\\\nefine-logger | define-match-expander | define-member-name | define-module-bounda\\\\\\\\nry-contract | define-namespace-anchor | define-opt\\\\\\\\/c | define-sequence-syntax\\\\\\\\n| define-serializable-class | define-serializable-class\\\\\\\\* | define-signature |\\\\\\\\ndefine-signature-form | define-struct | define-struct\\\\\\\\/contract | define-struct\\\\\\\\n\\\\\\\\/derived | define-syntax | define-syntax-rule | define-syntaxes | define-unit\\\\\\\\n| define-unit-binding | define-unit-from-context | define-unit\\\\\\\\/contract | defi\\\\\\\\nne-unit\\\\\\\\/new-import-export | define-unit\\\\\\\\/s | define-values | define-values-fo\\\\\\\\nr-export | define-values-for-syntax | define-values\\\\\\\\/invoke-unit | define-value\\\\\\\\ns\\\\\\\\/invoke-unit\\\\\\\\/infer | define\\\\\\\\/augment | define\\\\\\\\/augment-final | define\\\\\\\\/a\\\\\\\\nugride | define\\\\\\\\/contract | define\\\\\\\\/final-prop | define\\\\\\\\/match | define\\\\\\\\/ove\\\\\\\\nrment | define\\\\\\\\/override | define\\\\\\\\/override-final | define\\\\\\\\/private | define\\\\\\\\n\\\\\\\\/public | define\\\\\\\\/public-final | define\\\\\\\\/pubment | define\\\\\\\\/subexpression-pos\\\\\\\\n-prop | define\\\\\\\\/subexpression-pos-prop\\\\\\\\/name | delay | delay\\\\\\\\/idle | delay\\\\\\\\/\\\\\\\\nname | delay\\\\\\\\/strict | delay\\\\\\\\/sync | delay\\\\\\\\/thread | delete-directory\\\\\\\\/files\\\\\\\\n | dict->list | dict-can-functional-set\\\\\\\\? | dict-can-remove-keys\\\\\\\\? | dict-clea\\\\\\\\nr | dict-clear! | dict-copy | dict-count | dict-empty\\\\\\\\? | dict-for-each | dict-\\\\\\\\nhas-key\\\\\\\\? | dict-implements\\\\\\\\/c | dict-implements\\\\\\\\? | dict-iterate-first | dic\\\\\\\\nt-iterate-key | dict-iterate-next | dict-iterate-value | dict-keys | dict-map |\\\\\\\\ndict-mutable\\\\\\\\? | dict-ref | dict-ref! | dict-remove | dict-remove! | dict-set |\\\\\\\\n dict-set! | dict-set\\\\\\\\* | dict-set\\\\\\\\*! | dict-update | dict-update! | dict-valu\\\\\\\\nes | dict\\\\\\\\? | display-lines | display-lines-to-file | display-to-file | do | dy\\\\\\\\nnamic->\\\\\\\\* | dynamic-place | dynamic-place\\\\\\\\* | else | eof-evt | except | except\\\\\\\\n-in | except-out | exn | exn:break | exn:break:hang-up | exn:break:terminate | e\\\\\\\\nxn:fail | exn:fail:contract | exn:fail:contract:arity | exn:fail:contract:blame\\\\\\\\n| exn:fail:contract:continuation | exn:fail:contract:divide-by-zero | exn:fail:c\\\\\\\\nontract:non-fixnum-result | exn:fail:contract:variable | exn:fail:filesystem | e\\\\\\\\nxn:fail:filesystem:errno | exn:fail:filesystem:exists | exn:fail:filesystem:miss\\\\\\\\ning-module | exn:fail:filesystem:version | exn:fail:network | exn:fail:network:e\\\\\\\\nrrno | exn:fail:object | exn:fail:out-of-memory | exn:fail:read | exn:fail:read:\\\\\\\\neof | exn:fail:read:non-char | exn:fail:syntax | exn:fail:syntax:missing-module\\\\\\\\n| exn:fail:syntax:unbound | exn:fail:unsupported | exn:fail:user | export | exte\\\\\\\\nnds | failure-cont | field | field-bound\\\\\\\\? | file | file->bytes | file->bytes-l\\\\\\\\nines | file->lines | file->list | file->string | file->value | find-files | find\\\\\\\\n-relative-path | first-or\\\\\\\\/c | flat-contract-with-explanation | flat-murec-cont\\\\\\\\nract | flat-rec-contract | for | for\\\\\\\\* | for\\\\\\\\*\\\\\\\\/and | for\\\\\\\\*\\\\\\\\/async | for\\\\\\\\*\\\\\\\\n\\\\\\\\/first | for\\\\\\\\*\\\\\\\\/fold | for\\\\\\\\*\\\\\\\\/fold\\\\\\\\/derived | for\\\\\\\\*\\\\\\\\/hash | for\\\\\\\\*\\\\\\\\/ha\\\\\\\\nsheq | for\\\\\\\\*\\\\\\\\/hasheqv | for\\\\\\\\*\\\\\\\\/last | for\\\\\\\\*\\\\\\\\/list | for\\\\\\\\*\\\\\\\\/lists | for\\\\\\\\n\\\\\\\\*\\\\\\\\/mutable-set | for\\\\\\\\*\\\\\\\\/mutable-seteq | for\\\\\\\\*\\\\\\\\/mutable-seteqv | for\\\\\\\\*\\\\\\\\/or\\\\\\\\n | for\\\\\\\\*\\\\\\\\/product | for\\\\\\\\*\\\\\\\\/set | for\\\\\\\\*\\\\\\\\/seteq | for\\\\\\\\*\\\\\\\\/seteqv | for\\\\\\\\*\\\\\\\\n\\\\\\\\/stream | for\\\\\\\\*\\\\\\\\/sum | for\\\\\\\\*\\\\\\\\/vector | for\\\\\\\\*\\\\\\\\/weak-set | for\\\\\\\\*\\\\\\\\/weak-set\\\\\\\\neq | for\\\\\\\\*\\\\\\\\/weak-seteqv | for-label | for-meta | for-syntax | for-template | f\\\\\\\\nor\\\\\\\\/and | for\\\\\\\\/async | for\\\\\\\\/first | for\\\\\\\\/fold | for\\\\\\\\/fold\\\\\\\\/derived | for\\\\\\\\n\\\\\\\\/hash | for\\\\\\\\/hasheq | for\\\\\\\\/hasheqv | for\\\\\\\\/last | for\\\\\\\\/list | for\\\\\\\\/lists | f\\\\\\\\nor\\\\\\\\/mutable-set | for\\\\\\\\/mutable-seteq | for\\\\\\\\/mutable-seteqv | for\\\\\\\\/or | for\\\\\\\\n\\\\\\\\/product | for\\\\\\\\/set | for\\\\\\\\/seteq | for\\\\\\\\/seteqv | for\\\\\\\\/stream | for\\\\\\\\/sum | f\\\\\\\\nor\\\\\\\\/vector | for\\\\\\\\/weak-set | for\\\\\\\\/weak-seteq | for\\\\\\\\/weak-seteqv | gen:custom\\\\\\\\n-write | gen:dict | gen:equal\\\\\\\\+hash | gen:set | gen:stream | generic | get-fiel\\\\\\\\nd | get-preference | hash\\\\\\\\/c | hash\\\\\\\\/dc | if | implies | import | in-bytes | i\\\\\\\\nn-bytes-lines | in-dict | in-dict-keys | in-dict-values | in-directory | in-hash\\\\\\\\n | in-hash-keys | in-hash-pairs | in-hash-values | in-immutable-hash | in-immuta\\\\\\\\nble-hash-keys | in-immutable-hash-pairs | in-immutable-hash-values | in-immutabl\\\\\\\\ne-set | in-indexed | in-input-port-bytes | in-input-port-chars | in-lines | in-l\\\\\\\\nist | in-mlist | in-mutable-hash | in-mutable-hash-keys | in-mutable-hash-pairs\\\\\\\\n| in-mutable-hash-values | in-mutable-set | in-naturals | in-port | in-producer\\\\\\\\n| in-range | in-set | in-slice | in-stream | in-string | in-syntax | in-value |\\\\\\\\nin-vector | in-weak-hash | in-weak-hash-keys | in-weak-hash-pairs | in-weak-hash\\\\\\\\n-values | in-weak-set | include | include-at\\\\\\\\/relative-to | include-at\\\\\\\\/relati\\\\\\\\nve-to\\\\\\\\/reader | include\\\\\\\\/reader | inherit | inherit-field | inherit\\\\\\\\/inner |\\\\\\\\n inherit\\\\\\\\/super | init | init-depend | init-field | init-rest | inner | inspect\\\\\\\\n| instantiate | integer-in | interface | interface\\\\\\\\* | invariant-assertion | in\\\\\\\\nvoke-unit | invoke-unit\\\\\\\\/infer | lambda | lazy | let | let\\\\\\\\* | let\\\\\\\\*-values |\\\\\\\\n let-syntax | let-syntaxes | let-values | let\\\\\\\\/cc | let\\\\\\\\/ec | letrec | letrec-\\\\\\\\nsyntax | letrec-syntaxes | letrec-syntaxes\\\\\\\\+values | letrec-values | lib | link\\\\\\\\n | list\\\\\\\\*of | list\\\\\\\\/c | listof | local | local-require | log-debug | log-error\\\\\\\\n | log-fatal | log-info | log-warning | make-custom-hash | make-custom-hash-type\\\\\\\\ns | make-custom-set | make-custom-set-types | make-handle-get-preference-locked\\\\\\\\n| make-immutable-custom-hash | make-mutable-custom-set | make-object | make-temp\\\\\\\\norary-file | make-weak-custom-hash | make-weak-custom-set | match | match\\\\\\\\* | m\\\\\\\\natch\\\\\\\\*\\\\\\\\/derived | match-define | match-define-values | match-lambda | match-la\\\\\\\\nmbda\\\\\\\\* | match-lambda\\\\\\\\*\\\\\\\\* | match-let | match-let\\\\\\\\* | match-let\\\\\\\\*-values |\\\\\\\\nmatch-let-values | match-letrec | match-letrec-values | match\\\\\\\\/derived | match\\\\\\\\n\\\\\\\\/values | member-name-key | mixin | module | module\\\\\\\\* | module\\\\\\\\+ | nand | new\\\\\\\\n | new-∀\\\\\\\\/c | new-∃\\\\\\\\/c | non-empty-listof | none\\\\\\\\/c | nor | not\\\\\\\\/c | object-\\\\\\\\ncontract | object\\\\\\\\/c | one-of\\\\\\\\/c | only | only-in | only-meta-in | open | open\\\\\\\\n-input-file | open-input-output-file | open-output-file | opt\\\\\\\\/c | or | or\\\\\\\\/c\\\\\\\\n| overment | overment\\\\\\\\* | override | override\\\\\\\\* | override-final | override-fi\\\\\\\\nnal\\\\\\\\* | parameter\\\\\\\\/c | parameterize | parameterize\\\\\\\\* | parameterize-break | p\\\\\\\\narametric->\\\\\\\\/c | pathlist-closure | peek-bytes!-evt | peek-bytes-avail!-evt | p\\\\\\\\neek-bytes-evt | peek-string!-evt | peek-string-evt | peeking-input-port | place\\\\\\\\n| place\\\\\\\\* | place\\\\\\\\/context | planet | port->bytes | port->bytes-lines | port->\\\\\\\\nlines | port->string | prefix | prefix-in | prefix-out | pretty-format | private\\\\\\\\n | private\\\\\\\\* | procedure-arity-includes\\\\\\\\/c | process | process\\\\\\\\* | process\\\\\\\\*\\\\\\\\n\\\\\\\\/ports | process\\\\\\\\/ports | promise\\\\\\\\/c | prompt-tag\\\\\\\\/c | prop:dict\\\\\\\\/contract\\\\\\\\n | protect-out | provide | provide-signature-elements | provide\\\\\\\\/contract | pub\\\\\\\\nlic | public\\\\\\\\* | public-final | public-final\\\\\\\\* | pubment | pubment\\\\\\\\* | quasiq\\\\\\\\nuote | quasisyntax | quasisyntax\\\\\\\\/loc | quote | quote-syntax | quote-syntax\\\\\\\\/p\\\\\\\\nrune | raise-blame-error | raise-not-cons-blame-error | range | read-bytes!-evt\\\\\\\\n| read-bytes-avail!-evt | read-bytes-evt | read-bytes-line-evt | read-line-evt |\\\\\\\\n read-string!-evt | read-string-evt | real-in | recontract-out | recursive-contr\\\\\\\\nact | regexp-match\\\\\\\\* | regexp-match-evt | regexp-match-peek-positions\\\\\\\\* | rege\\\\\\\\nxp-match-positions\\\\\\\\* | relative-in | relocate-input-port | relocate-output-port\\\\\\\\n | remove-duplicates | rename | rename-in | rename-inner | rename-out | rename-s\\\\\\\\nuper | require | send | send\\\\\\\\* | send\\\\\\\\+ | send-generic | send\\\\\\\\/apply | send\\\\\\\\n\\\\\\\\/keyword-apply | sequence\\\\\\\\/c | set! | set!-values | set-field! | set\\\\\\\\/c | shar\\\\\\\\ned | sort | srcloc | stream | stream\\\\\\\\* | stream-cons | string-join | string-len\\\\\\\\n\\\\\\\\/c | string-normalize-spaces | string-replace | string-split | string-trim | s\\\\\\\\ntruct | struct\\\\\\\\* | struct-copy | struct-field-index | struct-out | struct\\\\\\\\/c |\\\\\\\\n struct\\\\\\\\/ctc | struct\\\\\\\\/dc | submod | super | super-instantiate | super-make-ob\\\\\\\\nject | super-new | symbols | syntax | syntax-case | syntax-case\\\\\\\\* | syntax-id-r\\\\\\\\nules | syntax-rules | syntax\\\\\\\\/c | syntax\\\\\\\\/loc | system | system\\\\\\\\* | system\\\\\\\\*\\\\\\\\n\\\\\\\\/exit-code | system\\\\\\\\/exit-code | tag | this | this% | thunk | thunk\\\\\\\\* | time\\\\\\\\n | transplant-input-port | transplant-output-port | unconstrained-domain-> | uni\\\\\\\\nt | unit-from-context | unit\\\\\\\\/c | unit\\\\\\\\/new-import-export | unit\\\\\\\\/s | unless\\\\\\\\n| unquote | unquote-splicing | unsyntax | unsyntax-splicing | values\\\\\\\\/drop | ve\\\\\\\\nctor-immutable\\\\\\\\/c | vector-immutableof | vector-sort | vector-sort! | vector\\\\\\\\/\\\\\\\\nc | vectorof | when | with-continuation-mark | with-contract | with-contract-con\\\\\\\\ntinuation-mark | with-handlers | with-handlers\\\\\\\\* | with-input-from-file | with-\\\\\\\\nmethod | with-output-to-file | with-syntax | wrapped-extra-arg-arrow | write-to-\\\\\\\\nfile | ~\\\\\\\\.a | ~\\\\\\\\.s | ~\\\\\\\\.v | ~a | ~e | ~r | ~s | ~v | λ | expand-for-clause |\\\\\\\\nfor-clause-syntax-protect | syntax-pattern-variable\\\\\\\\? | \\\\\\\\* | \\\\\\\\+ | - | \\\\\\\\/ | <\\\\\\\\n | <= | = | > | >= | abort-current-continuation | abs | absolute-path\\\\\\\\? | acos\\\\\\\\n| add1 | alarm-evt | always-evt | andmap | angle | append | arithmetic-shift | a\\\\\\\\nrity-at-least-value | arity-at-least\\\\\\\\? | asin | assf | assoc | assq | assv | at\\\\\\\\nan | banner | bitwise-and | bitwise-bit-field | bitwise-bit-set\\\\\\\\? | bitwise-ior\\\\\\\\n | bitwise-not | bitwise-xor | boolean\\\\\\\\? | bound-identifier=\\\\\\\\? | box | box-cas\\\\\\\\n! | box-immutable | box\\\\\\\\? | break-enabled | break-parameterization\\\\\\\\? | break-t\\\\\\\\nhread | build-list | build-path | build-path\\\\\\\\/convention-type | build-string |\\\\\\\\nbuild-vector | byte-pregexp | byte-pregexp\\\\\\\\? | byte-ready\\\\\\\\? | byte-regexp | by\\\\\\\\nte-regexp\\\\\\\\? | byte\\\\\\\\? | bytes | bytes->immutable-bytes | bytes->list | bytes->p\\\\\\\\nath | bytes->path-element | bytes->string\\\\\\\\/latin-1 | bytes->string\\\\\\\\/locale | b\\\\\\\\nytes->string\\\\\\\\/utf-8 | bytes-append | bytes-close-converter | bytes-convert | by\\\\\\\\ntes-convert-end | bytes-converter\\\\\\\\? | bytes-copy | bytes-copy! | bytes-environm\\\\\\\\nent-variable-name\\\\\\\\? | bytes-fill! | bytes-length | bytes-open-converter | bytes\\\\\\\\n-ref | bytes-set! | bytes-utf-8-index | bytes-utf-8-length | bytes-utf-8-ref | b\\\\\\\\nytes<\\\\\\\\? | bytes=\\\\\\\\? | bytes>\\\\\\\\? | bytes\\\\\\\\? | caaaar | caaadr | caaar | caadar |\\\\\\\\n caaddr | caadr | caar | cadaar | cadadr | cadar | caddar | cadddr | caddr | cad\\\\\\\\nr | call-in-nested-thread | call-with-break-parameterization | call-with-composa\\\\\\\\nble-continuation | call-with-continuation-barrier | call-with-continuation-promp\\\\\\\\nt | call-with-current-continuation | call-with-default-reading-parameterization\\\\\\\\n| call-with-escape-continuation | call-with-exception-handler | call-with-immedi\\\\\\\\nate-continuation-mark | call-with-parameterization | call-with-semaphore | call-\\\\\\\\nwith-semaphore\\\\\\\\/enable-break | call-with-values | call\\\\\\\\/cc | call\\\\\\\\/ec | car |\\\\\\\\n cdaaar | cdaadr | cdaar | cdadar | cdaddr | cdadr | cdar | cddaar | cddadr | cd\\\\\\\\ndar | cdddar | cddddr | cdddr | cddr | cdr | ceiling | channel-get | channel-put\\\\\\\\n | channel-put-evt | channel-put-evt\\\\\\\\? | channel-try-get | channel\\\\\\\\? | chapero\\\\\\\\nne-box | chaperone-channel | chaperone-continuation-mark-key | chaperone-evt | c\\\\\\\\nhaperone-hash | chaperone-of\\\\\\\\? | chaperone-procedure | chaperone-procedure\\\\\\\\* |\\\\\\\\n chaperone-prompt-tag | chaperone-struct | chaperone-struct-type | chaperone-vec\\\\\\\\ntor | chaperone-vector\\\\\\\\* | chaperone\\\\\\\\? | char->integer | char-alphabetic\\\\\\\\? |\\\\\\\\nchar-blank\\\\\\\\? | char-ci<=\\\\\\\\? | char-ci<\\\\\\\\? | char-ci=\\\\\\\\? | char-ci>=\\\\\\\\? | char-c\\\\\\\\ni>\\\\\\\\? | char-downcase | char-foldcase | char-general-category | char-graphic\\\\\\\\?\\\\\\\\n| char-iso-control\\\\\\\\? | char-lower-case\\\\\\\\? | char-numeric\\\\\\\\? | char-punctuation\\\\\\\\n\\\\\\\\? | char-ready\\\\\\\\? | char-symbolic\\\\\\\\? | char-title-case\\\\\\\\? | char-titlecase | ch\\\\\\\\nar-upcase | char-upper-case\\\\\\\\? | char-utf-8-length | char-whitespace\\\\\\\\? | char<=\\\\\\\\n\\\\\\\\? | char<\\\\\\\\? | char=\\\\\\\\? | char>=\\\\\\\\? | char>\\\\\\\\? | char\\\\\\\\? | check-duplicate-ide\\\\\\\\nntifier | check-tail-contract | checked-procedure-check-and-extract | choice-evt\\\\\\\\n | cleanse-path | close-input-port | close-output-port | collect-garbage | colle\\\\\\\\nction-file-path | collection-path | compile | compile-allow-set!-undefined | com\\\\\\\\npile-context-preservation-enabled | compile-enforce-module-constants | compile-s\\\\\\\\nyntax | compiled-expression-recompile | compiled-expression\\\\\\\\? | compiled-module\\\\\\\\n-expression\\\\\\\\? | complete-path\\\\\\\\? | complex\\\\\\\\? | compose | compose1 | cons | con\\\\\\\\ntinuation-mark-key\\\\\\\\? | continuation-mark-set->context | continuation-mark-set->\\\\\\\\nlist | continuation-mark-set->list\\\\\\\\* | continuation-mark-set-first | continuati\\\\\\\\non-mark-set\\\\\\\\? | continuation-marks | continuation-prompt-available\\\\\\\\? | continu\\\\\\\\nation-prompt-tag\\\\\\\\? | continuation\\\\\\\\? | copy-file | cos | current-break-paramete\\\\\\\\nrization | current-code-inspector | current-command-line-arguments | current-com\\\\\\\\npile | current-compiled-file-roots | current-continuation-marks | current-custod\\\\\\\\nian | current-directory | current-directory-for-user | current-drive | current-e\\\\\\\\nnvironment-variables | current-error-port | current-eval | current-evt-pseudo-ra\\\\\\\\nndom-generator | current-force-delete-permissions | current-gc-milliseconds | cu\\\\\\\\nrrent-get-interaction-input-port | current-inexact-milliseconds | current-input-\\\\\\\\nport | current-inspector | current-library-collection-links | current-library-co\\\\\\\\nllection-paths | current-load | current-load-extension | current-load-relative-d\\\\\\\\nirectory | current-load\\\\\\\\/use-compiled | current-locale | current-logger | curre\\\\\\\\nnt-memory-use | current-milliseconds | current-module-declare-name | current-mod\\\\\\\\nule-declare-source | current-module-name-resolver | current-module-path-for-load\\\\\\\\n | current-namespace | current-output-port | current-parameterization | current-\\\\\\\\nplumber | current-preserved-thread-cell-values | current-print | current-process\\\\\\\\n-milliseconds | current-prompt-read | current-pseudo-random-generator | current-\\\\\\\\nread-interaction | current-reader-guard | current-readtable | current-seconds |\\\\\\\\ncurrent-security-guard | current-subprocess-custodian-mode | current-thread | cu\\\\\\\\nrrent-thread-group | current-thread-initial-stack-size | current-write-relative-\\\\\\\\ndirectory | custodian-box-value | custodian-box\\\\\\\\? | custodian-limit-memory | cu\\\\\\\\nstodian-managed-list | custodian-memory-accounting-available\\\\\\\\? | custodian-requ\\\\\\\\nire-memory | custodian-shut-down\\\\\\\\? | custodian-shutdown-all | custodian\\\\\\\\? | cu\\\\\\\\nstom-print-quotable-accessor | custom-print-quotable\\\\\\\\? | custom-write-accessor\\\\\\\\n| custom-write\\\\\\\\? | date\\\\\\\\*-nanosecond | date\\\\\\\\*-time-zone-name | date\\\\\\\\*\\\\\\\\? | d\\\\\\\\nate-day | date-dst\\\\\\\\? | date-hour | date-minute | date-month | date-second | dat\\\\\\\\ne-time-zone-offset | date-week-day | date-year | date-year-day | date\\\\\\\\? | datum\\\\\\\\n->syntax | datum-intern-literal | default-continuation-prompt-tag | delete-direc\\\\\\\\ntory | delete-file | denominator | directory-exists\\\\\\\\? | directory-list | displa\\\\\\\\ny | displayln | double-flonum\\\\\\\\? | dump-memory-stats | dynamic-require | dynamic\\\\\\\\n-require-for-syntax | dynamic-wind | environment-variables-copy | environment-va\\\\\\\\nriables-names | environment-variables-ref | environment-variables-set! | environ\\\\\\\\nment-variables\\\\\\\\? | eof | eof-object\\\\\\\\? | ephemeron-value | ephemeron\\\\\\\\? | eprin\\\\\\\\ntf | eq-hash-code | eq\\\\\\\\? | equal-hash-code | equal-secondary-hash-code | equal\\\\\\\\n\\\\\\\\? | equal\\\\\\\\?\\\\/recur | eqv-hash-code | eqv\\\\\\\\? | error | error-display-handler |\\\\\\\\n error-escape-handler | error-print-context-length | error-print-source-location\\\\\\\\n | error-print-width | error-value->string-handler | eval | eval-jit-enabled | e\\\\\\\\nval-syntax | even\\\\\\\\? | evt\\\\\\\\? | exact->inexact | exact-integer\\\\\\\\? | exact-nonneg\\\\\\\\native-integer\\\\\\\\? | exact-positive-integer\\\\\\\\? | exact\\\\\\\\? | executable-yield-handl\\\\\\\\ner | exit | exit-handler | exn-continuation-marks | exn-message | exn:break-cont\\\\\\\\ninuat'''
+echo "$EDITED_CODE" >> Racket.novaextension/Syntaxes/racket.json

@@ -1,9 +1,9 @@
 {
-    "identifier": "com.yourname.racket",
+    "identifier": "com.panic.racket",
     "name": "Racket",
     "version": "1.0",
     "description": "A Nova extension for the Racket programming language.",
-    "author": "Your Name",
+    "author": "Panic Inc",
     "main": "Scripts/main.js",
     "activationEvents": [
         "onLanguage:racket"
@@ -34,6 +34,38 @@
             {
                 "command": "racket.runSelection",
                 "title": "Run Racket Selection"
+            },
+            {
+                "command": "racket.openMacroStepper",
+                "title": "Open Macro Stepper"
+            }
+        ],
+        "menus": {
+            "editor": [
+                {
+                    "command": "racket.runFile",
+                    "title": "Run Racket File",
+                    "group": "run"
+                },
+                {
+                    "command": "racket.runSelection",
+                    "title": "Run Racket Selection",
+                    "group": "run"
+                },
+                {
+                    "command": "racket.openMacroStepper",
+                    "title": "Open Macro Stepper",
+                    "group": "run"
+                }
+            ]
+        },
+        "configuration": [
+            {
+                "key": "racket.racketPath",
+                "title": "Racket Path",
+                "description": "The path to the Racket executable.",
+                "type": "string",
+                "default": "/usr/bin/racket"
             }
         ]
     }
